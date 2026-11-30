@@ -335,7 +335,7 @@
     <h2 id="h-end">End of the ride: let's talk</h2>
     <p>Thanks for riding. If something here sparked an idea, I'd love to hear it.</p>
     <div class="contact">
-      <a class="primary" href="mailto:alexandria.at.work@gmail.com">Email me</a>
+      <a class="primary" href="mailto:alexandria.at.work@gmail.com">Email me</a> <span id="email-note" aria-live="polite"></span>
       <a href="https://www.linkedin.com/in/alexandria-grant-b01548254">LinkedIn</a>
       <a href="#resume">Resume (coming soon)</a>
     </div>
@@ -430,5 +430,14 @@
   }
 })();
 </script>
-</body>
+</body> <script>
+document.getElementById('email-btn').addEventListener('click', function () {
+  var addr = 'alexandria.at.work@gmail.com';
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(addr).then(function () {
+      document.getElementById('email-note').textContent = ' Address copied, in case no email app opened.';
+    }).catch(function () {});
+  }
+});
+</script>
 </html>
