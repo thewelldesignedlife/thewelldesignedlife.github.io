@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en"
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sourdough Misconceptions Model</title>
+<meta name="claude:search" content="An interactive journey map of eleven beliefs that surfaced during a home sourdough bread bowl project. Each numbered station on a transit-style line opens to show what brought the belief to attention, its impact, how it was addressed, and photo evidence. Below the map, a list of current understandings fills in as stations are opened, followed by learning-science concepts and implications for learning design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: her journey, told plainly; spare face, depth on click (same as v1 and Option A).
+   IDEA: a transit line carrying a quiet chevron progression band; categories alongside color (Option A).
+   PICTURE: the map first; detail opens beside it on wide screens, below it on narrow ones.
+   COLOUR and TYPE: v1 palette (terracotta, mustard, sage, orange, teal on warm tints); Nunito Sans + Kalam for her words.
+   LAYOUT: title, brief (collapsed), map card beside the detail panel, My Understandings, end section, about-me and contact. */
+:root{color-scheme:light dark;
+--bg:light-dark(#faf6ef,#221c17);--card:light-dark(#fffdf9,#2c251f);--ink:light-dark(#3a2e25,#efe6da);--soft:light-dark(#7d6d5f,#b9a996);--rule:light-dark(#e6dccd,#463b31);
+--fr:#c0513a;--er:#4e9a93;--hc:#d9772f;--rf:#6e8b5a;--in:#c99a2e;
+--t1:light-dark(#f3dccb,#4a3428);--t2:light-dark(#f2e8c9,#4a4128);--t3:light-dark(#d9e3d2,#33402c);--t4:light-dark(#d5eeee,#24403e);--flag:#f2c94c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+.mine{font-family:Kalam,cursive}
+.rv{display:inline-block;font-size:11px;font-weight:700;line-height:1.2;padding:1px 5px;margin-left:4px;border:1.5px dashed var(--flag);border-radius:4px;color:var(--soft);vertical-align:2px;white-space:nowrap;font-family:"Nunito Sans",sans-serif;animation:pulse 3.5s ease-in-out infinite}
+@keyframes pulse{50%{border-color:color-mix(in srgb,var(--flag) 25%,transparent)}}
+html:not([data-draft]) .rv,html:not([data-draft]) .draftonly{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header,main,footer,.cu,.impl{max-width:1440px;margin:auto;padding:0 max(4vw,16px)}
+header{padding-top:28px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.08;margin:0 0 6px;font-weight:800;text-wrap:balance}
+.note{color:var(--soft);font-size:14px;margin:0}
+.slot{border:2px dashed var(--rule);border-radius:10px;padding:10px 12px;font-size:13px;display:flex;flex-direction:column;gap:4px}
+.slot b{font-size:14px}.slot span{color:var(--soft)}
+.brief{margin:12px 0 10px;max-width:900px}
+.brieftext h2{font-size:19px;font-weight:800;margin:14px 0 6px}
+.brieftext p{font-size:17px;line-height:1.5;margin:0 0 24px}
+.more,.reveal{font:inherit;font-size:14px;font-weight:700;color:var(--ink);background:none;border:1px solid var(--rule);border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer}
+.more:focus-visible,.reveal:focus-visible{outline:3px solid var(--er);outline-offset:2px}
+.howto{margin:10px 0 14px;font-size:14px;color:var(--soft)}
+.howto p{margin:0 0 2px}
+.howto ul{margin:0;padding-left:20px}
+.howto b{color:var(--ink)}
+</style>
+<header>
+  <h1>Sourdough Misconceptions Model</h1>
+  <p class="note" style="margin-top:6px"><span class="mine" style="font-size:18px;color:var(--ink)">A live capture of how misconceptions impact learning and the implications for design.</span></p>
+  <section class="brief brieftext">
+    <h2>The Brief: Sourdough Bread Bowl Project</h2>
+    <p class="mine">At the start of Fall, I decided to take steps toward a goal I'd been holding onto for a long time: Developing a homemade bread bowl recipe to enjoy all soup-season long.</p>
+    <div id="briefMore" hidden>
+      <p class="mine">I was tired of settling for lumpy, mushy cold bowls that disintegrated while I ate. I wanted structurally sound, good-looking, good-tasting bread, that could be shaped into a bowl. My target bread would hold up to a wet filling and still be enjoyable once the soup was gone. I'd also been wanting to learn to bake Sourdough, so I figured why not combine the two? Thus, the Sourdough Bread Bowl Project was born.</p>
+      <p class="mine">To make things more interesting, I decided to trial two different starters. Sticky, a traditional starter that would be fed twice daily with a mix of flours, and kept on the counter. Also Hot Stuff, a short cut starter that would be built solely with whole wheat flour and incubated in the Instant Pot to speed its growth. Since traditional starters were said to take about seven days to be active enough to bake with, I decided I'd bake loaves with both starters on Bake Day 1, share them with testers for blind tasting, and use their feedback to whittle down which bread was worth taking into a second phase of iteration to get the bread bowl structure and shape. I was excited to begin, my testers were eager to eat, and I was poised to enjoy soup in sourdough all fall and winter long.</p>
+      <p class="mine">The map below shows the misconceptions that emerged along my still-in-progress journey. Click each to find out how they surfaced, how I responded, and their effect on my overall progress.</p>
+    </div>
+    <button class="more" id="briefBtn" aria-expanded="false" aria-controls="briefMore">Read the full brief</button>
+  </section>
+  <div class="howto">
+    <p>Choose how you'd like to explore:</p>
+    <ul>
+      <li>Click <b>a station</b> to see it at a glance, then read it in full.</li>
+      <li>Click <b>a category</b> to light up its stations.</li>
+      <li>Click <b>a time period</b> to light up what surfaced then.</li>
+      <li>Click <b>Open all 11</b> to skim every station in order.</li>
+    </ul>
+    <p class="draftonly" style="margin-top:6px"><span class="rv">🟨 review</span> = an editor's mark to check, not emphasis; all come off before sending.</p>
+  </div>
+</header>
+
+<style>
+.stage{display:grid;gap:18px;align-items:start;margin-bottom:28px}
+@media (min-width:1280px){.stage{grid-template-columns:minmax(0,1fr) minmax(340px,420px)}
+ .detail{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}}
+.mapcard{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:12px 8px 10px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:0 6px 8px}
+.bar .lbl{font-size:13px;color:var(--soft);font-weight:700}
+#status{font-size:14px;color:var(--soft);margin-left:auto}
+#status b{color:var(--ink)}
+.clr{font:inherit;font-size:13px;font-weight:700;color:var(--ink);background:none;border:1px solid var(--rule);border-radius:999px;padding:2px 10px;margin-left:6px;cursor:pointer;min-height:30px}
+.scroll{overflow-x:auto}
+svg.map{display:block;width:100%;min-width:720px;height:auto}
+.stn{cursor:pointer;transition:opacity .2s}.stn:focus{outline:none}.stn:focus-visible .halo,.stn.on .halo{stroke:var(--ink);stroke-width:2.5;stroke-dasharray:3 3}
+.rng{transition:opacity .2s}
+.dim{opacity:.18}
+.band{cursor:pointer}.band:focus{outline:none}
+.band:hover path{stroke:var(--soft);stroke-width:1.5}
+.band:focus-visible path{stroke:var(--er);stroke-width:3}
+.band[aria-pressed=true] path{stroke:var(--ink);stroke-width:2.5}
+.band[aria-pressed=true] text{font-weight:800}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 24px;padding:12px 14px 4px;border-top:1px solid var(--rule);margin-top:8px;font-size:14px}
+.legend h3{font-size:13px;color:var(--soft);margin:0 0 6px;font-weight:700}
+.legend .imp{grid-column:1/-1}
+.impcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 24px}
+.imph{font-weight:800;margin:0 0 6px}
+.legend ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.legend li{display:flex;gap:8px;align-items:center}
+.kp{margin:0;font-size:14px}
+.dot{flex:none;width:14px;height:14px;border-radius:50%}
+.cat{display:flex;gap:8px;align-items:center;min-height:36px;font:inherit;font-size:14px;color:var(--ink);background:none;border:1px solid var(--rule);border-radius:10px;padding:4px 10px;cursor:pointer;text-align:left}
+.cat[aria-pressed=true]{background:var(--t2);border-color:var(--ink)}
+.cat:focus-visible,.clr:focus-visible,.catchip:focus-visible{outline:3px solid var(--er);outline-offset:2px}
+</style>
+<main>
+ <div class="stage">
+  <div class="mapcard">
+    <div class="bar"><span class="lbl">Light up</span><span id="cats" style="display:contents"></span>
+      <span id="status" aria-live="polite"></span>
+      <button class="cat" id="all" aria-pressed="false">Open all 11</button></div>
+    <div class="scroll"><svg class="map" id="map" viewBox="0 0 1000 320" role="group" aria-label="Journey map of eleven belief stations, Oct 9 to Dec 4"></svg></div>
+    <div class="legend" id="key"></div>
+  </div>
+
+<style>
+.detail{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:clamp(16px,2.4vw,24px)}
+.detail .empty{color:var(--soft);margin:0}
+.detail h2{font-size:15px;color:var(--soft);margin:0 0 4px;font-weight:700}
+.card{padding:18px 0;border-top:1px solid var(--rule);transition:opacity .2s;scroll-margin-top:8px}
+.card:first-of-type{border-top:0;padding-top:8px}
+.card.dim{opacity:.35}
+.card.on .num{outline:2.5px dashed var(--ink);outline-offset:3px}
+.dh{display:flex;gap:14px;align-items:flex-start}
+.num{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px;text-shadow:0 0 3px #3a2e25}
+.belief{font-size:clamp(20px,2.2vw,24px);line-height:1.25;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.chip{font-size:13px;border-radius:999px;padding:3px 10px;color:#fff;font-weight:700}
+.chip.plain{background:var(--t2);color:var(--ink)}
+.catchip{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--ink);background:var(--t2);color:var(--ink);cursor:pointer}
+.glance{margin-top:14px}
+.glance .meta{margin:0 0 10px;align-items:center}
+.full{margin-top:4px}
+.sec{margin-top:18px}
+.sec h4,.evh{font-size:13px;color:var(--soft);margin:0 0 6px;font-weight:700}
+.sec p{margin:0}
+.lab+.lab{margin-top:12px}
+.sec .ln{margin:0}
+.eff b{font-weight:800}
+.effrow{display:flex;gap:12px;align-items:flex-start}
+.effrow figure{flex:0 0 140px;margin:0}
+.effrow img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--rule)}
+.effrow figcaption{font-size:13px;line-height:1.35;margin-top:4px}
+.bake{border:1px solid var(--rule);border-radius:10px;padding:8px 12px;margin-top:10px}
+.bake b{font-size:13px}
+.bake p{margin:4px 0 0}
+.foot{margin-top:20px;border-top:1px solid var(--rule);padding-top:12px}
+.now{font-size:19px;line-height:1.35;margin:10px 0 0}
+.cunote{font-size:13px;color:var(--soft);margin:8px 0 0}
+.ev{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px 10px;margin-top:8px;align-items:start}
+.ev figure{margin:0}
+.ev img,.orig img{display:block;max-width:100%;height:auto;border-radius:8px;border:1px solid var(--rule)}
+.ev figure img{width:100%}
+.ev figcaption{font-size:14px;line-height:1.4;margin-top:6px}
+.ev .wide{grid-column:1/-1}
+.ev .shot figcaption{margin:0 0 8px}
+.ev .shot img{width:auto;max-width:min(100%,320px)}
+.next{margin-top:20px;border-top:1px solid var(--rule);padding-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.next .lbl{font-size:13px;color:var(--soft)}
+.next .more{white-space:normal;text-align:left;border-radius:14px;max-width:100%}
+.ex{border-left:4px solid var(--t2);padding:2px 0 2px 14px}
+.ex .mine{font-size:19px;line-height:1.35;margin:0}
+.ex .src{color:var(--soft);font-size:13px;margin:4px 0 8px}
+.orig{margin-top:10px}
+.bridge{margin:0;font-size:15px}
+</style>
+  <div class="detail" id="detail" aria-live="polite"></div>
+ </div>
+</main>
+
+<style>
+.cu{margin-bottom:28px}
+.cu h2,.impl h2{font-size:clamp(22px,2.6vw,28px);font-weight:800;margin:0 0 10px}
+.prin{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin-bottom:16px}
+.pcard{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px 16px;font-size:15px}
+.pcard h3{display:flex;gap:8px;align-items:center;font-size:16px;margin:0 0 6px}
+.ptag{display:inline-grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font:800 12px/1 "Nunito Sans",sans-serif}
+.pcard p{margin:4px 0}
+.cite{font-size:13px;color:var(--soft);overflow-wrap:anywhere}
+.intro{max-width:80ch;margin:16px 0 0;font-size:17px}
+.ulist{list-style:none;margin:0;padding:0;display:grid;gap:10px;background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px 16px}
+.ulist li{display:flex;gap:12px;align-items:flex-start}
+.ulist .num{width:32px;height:32px;font-size:15px}
+.ulist .txt{flex:1}
+.ulist .txt p{margin:0;font-size:17px;line-height:1.4}
+.ulist .tags{display:flex;gap:4px;flex:none}
+.ulist li.lock .num{background:none;color:var(--soft);border:2px dashed var(--rule);text-shadow:none}
+.blank{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--soft);font-size:14px}
+.blank .line{flex:1 1 120px;height:2px;background:repeating-linear-gradient(90deg,var(--rule) 0 6px,transparent 6px 12px)}
+.blank .more{min-height:34px;padding:3px 12px;font-size:13px}
+.cubar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.cubar .count{font-weight:800}
+.meter{flex:1 1 160px;height:8px;border-radius:999px;background:var(--t2);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--rf)}
+#prin .prin{margin-top:16px}
+.impl{margin-bottom:28px}
+.impl p{max-width:80ch;margin:0 0 14px;font-size:17px}
+</style>
+<section class="cu" aria-labelledby="cuh">
+  <h2 id="cuh">My Understandings, As They Are Now</h2>
+  <div class="cubar"><span class="count" id="cucount"></span><span class="meter" aria-hidden="true"><i id="cufill"></i></span><button class="more" id="showall">Show all anyway</button></div>
+  <ol class="ulist" id="ulist"></ol>
+  <div id="prin"></div>
+</section>
+
+<section class="impl" id="impl" aria-labelledby="implh" hidden>
+  <h2 id="implh">Implications for Learning Design</h2>
+  <p>Noticing my misconceptions made me more flexible and adaptable. I couldn't be too tightly wedded to my goal, because my misconceptions were teaching me that I didn't know as many things as I thought I did. Awareness of my misconceptions and their impact made me willing to slow down, revisit the research, and to reach out for help when I got stuck. The willingness to do those things is what will help me to persist toward my bread bowl goal, even though it's taking longer than planned.</p>
+  <p>Anyone on or in charge of a learning journey should do their best to surface their beliefs about the topic of study ahead of time. The misconceptions I experienced were assumptions I hadn't named. If I had been aware of them ahead of time, I could have planned differently. That said, noticing them at all was more important than when it happened. Recognizing the beliefs that were hindering me and choosing to probe at and test them were the precipitates of progress in my learning.</p>
+</section>
+
+<style>
+footer{padding-bottom:48px}
+.end{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.end .slot{min-height:90px}
+.end .about{border-style:solid;font-size:15px}
+.end .about p{margin:0;color:var(--ink)}
+</style>
+<footer>
+  <div class="end">
+    <div class="slot about"><b>About me</b><p>I'm a strategic and conceptual thinker with a passion for metacognition. My early childhood background and expertise produce designs that strive for simplicity, accessibility, and clarity for learners of all abilities. I'd love to work on a team committed to designing learning experiences that generate durable and transferable understandings for all participants. When I'm not learning or designing, you can find me outside. Moving is one of my favorite pastimes, and a secret weapon for getting unstuck from sticky problems.</p></div>
+    <div class="slot"><b>Contact</b>
+      <span style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px">
+        <a class="more" href="https://www.linkedin.com/in/alexandria-grant-b01548254" target="_blank" rel="noopener" style="text-decoration:none;display:inline-grid;place-items:center">LinkedIn</a>
+        <a class="more" href="mailto:alexandria.at.work@gmail.com" style="text-decoration:none;display:inline-grid;place-items:center">Get in touch</a>
+        <a class="more" href="https://forms.gle/FMuSjMVFTDaXJyTDA" target="_blank" rel="noopener" style="text-decoration:none;display:inline-grid;place-items:center">Leave feedback</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+const K={fr:["Friction","--fr"],er:["External research","--er"],hc:["Human connection","--hc"],rf:["Reflection","--rf"],in:["Instinct","--in"]};
+const C={T:["Timing"],S:["Starter"],P:["Process"],G:["Goals"]};
+const RV=`<span class="rv">🟨 review</span>`;
+const rv=t=>`<span class="rv">🟨 ${t}</span>`;
+/* Station text: her decided lines (Dec 4–8) with the Dec 8 queue (Q1–Q93) applied.
+   att: [kind, [sentence, sentence…], date] · hold/addr: [[chips], text] · ev: [type, file, caption, source|flag]
+   types: p photo · w wide photo · s screenshot (caption first, image small) · h handwrite · b bridge line */
+const R=[
+{n:1,c:"T",b:"A starter is ready after a certain number of days or hours.",a:"Oct 15–16 (Bake Day 1)",d:6,e:7,k:["fr","hc"],st:"Corrected",pos:[-50,-50],
+ att:[["fr",["Levain built on bake day didn't produce any bread."],"Oct 15–16"],["hc",["A conversation with an experienced sourdough baker revealed that starters take the time they take to be ready to bake."],"Oct 30"]],
+ hold:[["Misdirected effort"],"I set up a bake day, confident my starter would be ready, based on the content of my research."],
+ resp:["I revisited my source and found information I'd overlooked: signals for a ready starter."],
+ bakes:[["Bake Day 1 (Oct 15–16)","I mixed a dough from the weak levains anyway; it never came together, so I tossed it."]],
+ addr:[["Sharpened judgment"],"I started looking at my starter more closely and more often."],
+ now:"Behavior beats the calendar.",
+ ut:"I used to think a starter was ready after a certain number of days. Now I think readiness is a collection of behaviors demonstrated consistently: doubling, stretchy aerated texture, and bubbles all throughout.",
+ ev:[["p","K2.jpg","The first levain (a small batch of starter built just for the dough), mixed and banded at its starting level. (Bake Day 1, Oct 15)"],["p","K3.jpg","At its check, just over 6 hours later: the levain is still not active enough to use. (Bake Day 1, Oct 15)"],["p","K4.jpg","The same levain, doubled overnight and already fallen before the start of building the dough. (Bake Day 1, Oct 16)"]]},
+{n:6,c:"T",b:"I'd have comparison loaves within a week.",a:"Oct 15–16 (Bake Day 1)",d:6,e:7,k:["fr","rf"],st:"Corrected",pos:[-8,-92],
+ att:[["fr",["My starters weren't performing in their levains the way my recipe said they should."],"Oct 15–16"],["rf",["I realized a loaf wasn't a guarantee, but a <i>dependency</i>.","The starters had to work for there to be bread to compare."],"Oct 17"]],
+ hold:[["Stalled progress"],"Testers got no bread."],
+ resp:["I eliminated the starter-based comparison testing, and focused on getting to bread."],
+ addr:[["Narrowed focus"],"I changed the plan: I needed a loaf, any loaf at all."],
+ now:"The starter decides if there's bread, not the baker's plan or intent.",
+ ut:"I used to think a week was all I needed to have sourdough-leavened bread to compare. Now I think that bread comes on the wild yeast's schedule, not the calendar's or the clock's.",
+ ev:[["w","PairA.jpg","I was so certain I'd have viable dough that I'd prepped and labeled bowls to help me distinguish each starter's dough during bulk ferment. (Oct 14)"],
+  ["b","","Since there was no bread to photograph, I documented my learnings in a post-bake day reflection in my Design Journal."],
+  ["h","K8","Lingering question: How long is it going to take to reach a strong and mature starter? Research I've done puts the window of anywhere from 10 days to 2 months!","Design Journal, Day 9 Project Notes, Oct 17"]]},
+{n:7,c:"S",b:"A 36-hr starter could match a 7-day one.",a:"Oct 15",d:6,k:["fr","rf"],st:"Smart exit",pos:[34,-50],
+ att:[["fr",["When I checked Hot Stuff, it hadn't risen appropriately."],"Oct 15"],["rf",["Pausing to think led me to realize that maintaining two starters was quite overwhelming."],"Oct 17"]],
+ hold:[["Depleted resources","Drained energy"],"Thinking the two types of starters could ever be comparable led me to launch and persist in the testing, which ate up lots of time, energy, and flour."],
+ resp:["Hot Stuff never met the bar I set for it: four doublings in a row. So I chose to retire it, rather than continuing to invest in finding out if it could or would work."],
+ addr:[["Narrowed focus"],"I had more time and energy to focus on nurturing Sticky, and more flour for bakes!"],
+ now:"Using my judgment allowed me to make a “smart exit” and pivot toward the direction that was proving most productive.",
+ ut:"I used to think that starting something meant I had to finish it. Now I think knowing when to stop is just as important to the design process as knowing what and when to start.",
+ ev:[["p","K9.jpg","Hot Stuff, the 36-hour shortcut starter, unrisen at its second check. (Bake Day 1, Oct 15)"],["p","K12.jpg","Hot Stuff, on the day I retired it. (Oct 17)"],
+  ["h","K13a","I'm strongly considering retiring Hot Stuff, I'm willing to give it a few more days, how many more I'll decide based on looking back at when I started it. However it has not appeared to perform well or to really be stabilizing over its life.","Design Journal, Day 9 Project Notes, Oct 17"],
+  ["h","K13b","Thinking behind the move: I think a huge part of the design process is being able to discern when enough is enough for a pathway, prototype or approach, as well as when it would be better to pivot from diffuse effort in multiple directions to focused efforts in one or two.","Design Journal, Day 9 Project Notes, Oct 17"]]},
+{n:5,c:"P",b:"My yeasted-bread skills transfer directly to sourdough.",a:"Oct 17–30",d:8,e:21,k:["rf","hc"],st:"Revised",pos:[66,-56],
+ att:[["rf",["I wondered: How could what I know from working with yeast help me here?"],"Oct 17"],["hc",["A conversation with an experienced sourdough baker led to a lightbulb moment: Sourdough is at the mastery end of a bread progression."],"Oct 30"]],
+ hold:[["Fueled persistence"],"I gained reassurance when doubt about my sourdough potential kicked in."],
+ resp:["I reaffirmed my skill with a yeasted bake."],
+ addr:[["Restored momentum","Sharpened judgment"],"I started to think about ways to “jump ahead” in the learning process.<br>Could I learn more about the steps that come after the starter (dough building, bulk fermentation, shaping) while I continued to wait for my starter to be bake-ready?"],
+ now:"Yeast gave me cues for dough going right. The work is creating those conditions with wild yeast.",
+ ut:"I used to think my experience with yeast would give me an edge for working with sourdough. Now I think that it's not an edge, but soft openness that I need to help me receive the lessons wild yeast has to teach.",
+ ev:[["p","K6.jpg","A yeasted focaccia dough I made, after a brief room temperature rise. (Oct 17)"]]},
+{n:2,c:"T",b:"When a newly established starter is doubling within 4 hours, 3-4 days in a row, it's ready for baking.",a:"Nov 6",d:28,k:["er","in"],st:"Corrected",
+ att:[["er",["I consulted sourdough guides from King Arthur Baking and The Perfect Loaf."],"Nov 6"],["in",["Before a scheduled feed, I noticed Sticky looked “hungry” (dry, deflated, slumped)."],"Nov 6"]],
+ hold:[["Stalled progress"],"I didn't bake because I didn't think I could, and that kept me from valuable practice and learning."],
+ resp:["I decided to feed then, rather than wait for the prescribed time. I made my starter a valid source."],
+ addr:[["Sharpened judgment"],"I researched starter readiness signals again, privileging professional sources, and found that doubling within 6-8 hours was acceptable. I had been holding my starter to a bar it didn't need to meet."],
+ now:"Not all sources are created equal. I need to consider the kinds and quality of the sources I draw my research from as I continue to build the judgment necessary to make my own calls.",
+ ut:"I used to think a number I'd heard often was a number I could trust. Now I think that any information that will guide my decision-making should be double-and-triple-checked.",
+ ev:[["p","K43.jpg","A dry, deflated Sticky compelled me to feed sooner rather than later. (Nov 6)"],["p","K44.jpg","This streaky side view shows that Sticky rose high and fell significantly between feeds. (Nov 6)"]]},
+{n:3,c:"S",b:"An active starter can lift a loaf.",a:"Nov 8–11",d:30,e:33,k:["fr"],st:"Revised",
+ att:[["fr",["Two doughs didn't rise."],"Nov 8–11"]],
+ hold:[["Stalled progress"],"I got bread, but I didn't know why my starter hadn't worked. I paused baking to investigate what could be happening with my starter."],
+ resp:["I built a dough and left it to rise, only to discover 12 hours later (to my surprise) — it hadn't budged an inch!","I added yeast — if all the dough needed was more lifting power, it would grow."],
+ bakes:[["Bake Day 3 (Nov 10–11)","My levain had shown activity when it more than doubled, but that didn't translate to the dough. My starter was clearly active, but not strong enough to raise a loaf."]],
+ addr:[["Restored momentum"],"I began thinking about where and from whom I could get help."],
+ now:"Activity and strength are different things.",
+ ut:"I used to think that a starter that bubbled was all I needed for a bake. Now I think it's the predictability and the size and distribution of bubbles that determines what a starter can do inside a loaf.",
+ ev:[["p","K15.jpg","The result of baking the unrisen dough: a golden focaccia, dense and brick-like. (Bake Day 2, Nov 10)"],["p","K19.jpg","The levain-raised dough, after a 13-hour bulk fermentation period. (Bake Day 3, Nov 11)"],["p","K20.jpg","The same dough, a few hours after the addition of a little yeast. Bubbles show it's on the rise. (Bake Day 3, Nov 11)"],["p","Crumb07.jpg","Bread made from the dough “rescued” by the late addition of commercial yeast. Evidence that the problem might lie with my starter, not the dough overall. (Nov 12)"]]},
+{n:4,c:"S",b:"The more starter in a dough, the higher it will lift.",a:"Nov 11–18",d:33,e:40,k:["hc","rf","er"],st:"Corrected",
+ att:[["hc",["I followed a recipe commenter's advice to use 100 grams of starter for a strong loaf."],"Nov 10"],["rf",["Writing out my process helped me notice and admit where and how I might have erred."],"Nov 18"],["er",["I reached out to the experts at King Arthur Baking on their Wednesday Wonders subreddit to get answers to my starter questions."],"Nov 18"]],
+ hold:[["Misdirected effort"],"I felt afraid to trust the recipe because the starter amount seemed very low."],
+ resp:["I followed an untested comment, thinking it would get me “better” bread. Instead, my dough was incredibly sticky and baked into a gummy, sour loaf."],
+ addr:[["Restored momentum","Sharpened judgment"],"I went back and followed the recipe, and my loaves were better, though still in need of improvement."],
+ now:"More starter can degrade the loaf rather than strengthen it if its ratio is disproportionate to the rest of the ingredients.",
+ ut:"I used to think that creating the conditions for sourdough meant pre-emptively anticipating problems and correcting for them ahead of time. Now I think it's okay to follow the given steps, check the result, and then see what other moves I might need to test. That way, I don't end up solving for problems I don't have.",
+ ev:[["p","Levain02.jpg","The 100 grams of starter that began the levain. (Bake Day 3, Nov 10)"],["p","K22.jpg","The loaves from Bake Day 3, a hybrid of sourdough and commercial yeast. (Bake Day 3, Nov 11)"],
+  ["s","K33.png","I reached out to the King Arthur Baking subreddit, asking for the signs a starter is ready to bake: “I'm a new sourdough baker with a starter a little more than a month old. It's rye and AP-based, fed twice daily at 1:2:2. It's ‘active’: bubbly, fluffy, stretchy, doubling within 6-8 hours. When I try to bake with it, though, nothing happens. Not an iota of lift in the dough. I tried Pain de Campagne twice, with no lifting luck. What are the signs that active starter is ready for liftoff?” (Nov 18)","Screenshot of my post on Reddit, quoted above."],
+  ["s","K36.png","King Arthur Baking's response: “Hmm, if it's doubling in volume, it's ready! Are you sure that you're baking with it at its peak? If you're a little bit past, you might not be getting the same oomph. Have your loaves using granulated yeast turned out okay? If not, that might be an indication that your issue is something other than your starter.” (Nov 18)","Screenshot of King Arthur Baking's reply on Reddit, quoted above."],
+  ["s","K34.png","A Reddit post I made on the King Arthur Baking forum, after the bake. It reads “A mistake I think I made in my newness was to think that Martin's aside in the video about using more starter during cooler weather was something I needed to do. In retrospect, I had no benchmark for cool, which is why I followed the advice of a commenter and added 100g starter instead of the recipe's 40g. I now think that my 70-72F home might be just fine.” (King Arthur Baking's community on Reddit.) (Nov 18)","Screenshot of my follow-up post on Reddit, quoted above."],
+  ["p","K28.jpg","A little more than 20 g of starter, my source recipe's recommendation for a single loaf. (Bake Day 4, Nov 19)"],
+  ["p","K29.jpg","I tested the recipe's starter amount in dough made with my homegrown starter and one from a bakery (as a control). Less starter lifted both doughs just fine. (Bake Day 4, Nov 20)"],
+  ["p","IMG2327.jpg","Decreasing the starter gave me full sourdough loaves and surfaced new problems: little rise in oven, giant holes, <i>very sour</i>. (Nov 21)"]]},
+{n:8,c:"P",b:"Every gram must be exact: only perfect precision will produce good bread.",a:"Nov 19 (gradual)",d:41,k:["er"],st:"Revised",
+ att:[["er",["I read articles, Reddit forums, and watched videos from established YouTubers.","All of them showed me that there were people out there taking a casual approach to sourdough baking and getting solid bread."],"Nov 19"]],
+ hold:[["Drained energy"],"It was stressful, tiring, and sucked the joy right out of the process."],
+ resp:["Every time I fed my starter or prepared for a bake, I tried to get every measurement right. I paused to reclarify the goals of the project: to get to bread and capture my learning, not to produce a technical and replicable science experiment."],
+ addr:[["Steadied routine"],"I started to relax, focusing on building a process I could maintain around the rest of my life."],
+ now:"Precision is necessary to an extent, but stultifying; the process must adapt to my life to be sustainable.",
+ ut:"I used to think precision was absolutely necessary for success. Now I think precision might actually be a barrier, if “getting it right” means you get worn out or give up before you can succeed.",
+ ev:[["p","K32.jpg","Sticky in a glass bowl during a feed. The 42 grams was 2 grams too much, but I let it go instead of struggling to get the extra out. (Bake Day 4, Nov 19)"]]},
+{n:9,c:"G",b:"Getting to bread wouldn't be hard. The bowl was where the real work would be.",a:"Nov 21–Dec 4",d:43,e:56,k:["hc"],st:"Still open",
+ att:[["hc",["A friend asked for an update on the project."],"Nov 21"]],
+ hold:[["Fueled persistence"],"The belief that getting to bread would be easy helped me to start, and starting made me so determined to reach some kind of finish."],
+ resp:["I began to reconsider the feasibility of my intended goal as I accepted that Bake Day evidence showed I was nowhere close to a bread bowl."],
+ refl:["Nov 21 · Looking back","Each failed bake narrowed my focus: from loaves made with different starters to compare, to any loaf, any loaf at all, to yeast-assisted sourdough, to where I am now, with naturally leavened bread not yet ready to progress to a bowl."],
+ addr:[["Narrowed focus"],"I began to consider what was really essential, and to pare down the scope of the project (for now)."],
+ now:"Walking out the learning process provides feedback that helps clarify and reframe our goals. I'll get to a bread bowl, but there's a lot more work between now and then.",
+ ut:"I used to think I could decide in advance what the “hard parts” of learning would be and never have to revisit that decision. Now I think that learning is dynamic and complex enough to require a learner to be always ready to shift their stance.",
+ ev:[]},
+{n:10,c:"P",b:"Water doesn't matter.",a:"Nov 30",d:52,k:["rf"],st:"Revised",
+ att:[["rf",["I noticed bakes and feeds were getting different kinds of water: filtered vs. tap."],"Nov 30"]],
+ hold:[["Undetermined impact"],"Too soon to say."],
+ resp:["I decided to replicate the conditions my starter was used to by using filtered water on bake day too."],
+ addr:[["Undetermined impact"],"It's not possible to attribute effects to the water, but my filtered water bakes “seemed like” improvements over their predecessors."],
+ now:"“Sour dough” is a replica of the starter it comes from. Perhaps stable conditions help the starter perform consistently in the dough.",
+ ut:"I used to think water was water. For now, I think it just might be a critical factor in transferring starter performance to Bake Day.",
+ ev:[["h","K42","Next bake:<br>Continue using filtered water","Design Journal, Day 54 Project Notes, Dec 1"],["w","WaterA.jpg","The measuring cup contains filtered water and the ball jar tap. Can you tell a difference? (Bake Day 6, Dec 6)"]]},
+{n:11,c:"T",b:"Bulk fermentation starts when the stretch and folds are done.",a:"Nov 30",d:52,k:["in"],st:"Corrected",
+ att:[["in",["Scheduling bulk fermentation when I was around to see it allowed me to notice gradual changes in the dough."],"Nov 30"]],
+ hold:[["Undetermined impact"],"Perhaps the extra time I was accidentally adding is part-culprit for the early sticky doughs?"],
+ resp:["I applied the recipe's timing to when <i>I</i> thought the dough-building work was done, accidentally extending it by an extra hour.","When I noticed the early activity, I began to question if my timing and understanding were right."],
+ addr:[["Sharpened judgment"],"My fifth bake, where I was more conscious of time, met all four of my criteria."],
+ addrImg:["K39.jpg","Open crumb, not gummy, well browned, and less sour. (Bake Day 5, Dec 1)"],
+ now:"Fermentation starts as soon as the dough is done. Stretch and folds are a part of that process.",
+ ut:"I used to watch the clock to be sure when bulk was done. Now I think the dough is a better source, and I was right to reconsider my timing.",
+ ev:[["s","K40.png","King Arthur Baking's reply to my follow-up: “Are they getting enough time to rise? Starter can take quite a lot longer to rise than granulated yeast, and if it's a sweet dough, a loooooot longer. Ignore whatever time it says in the recipe, that's just a guideline, since every starter is different.” (~Nov 23)","Screenshot of King Arthur Baking's reply to my follow-up on Reddit, quoted above."],
+  ["p","K37.jpg","Tape marks where the dough sat at 7:40am, the time I thought bulk fermentation began. (Bake Day 5, Nov 30)"],
+  ["p","K38.jpg","About 11 hours later, the dough has grown well above the tape, with bubbles along the side. It seemed “ready,” and I wondered why, since the bulk time hadn't yet been completed. (Bake Day 5, Nov 30)"]]}
+];
+const byN={};R.forEach(r=>byN[r.n]=r);
+/* Shared legend for the at-a-glance impact chips (Q92). */
+const LEG={hold:["Stalled progress","Misdirected effort","Depleted resources","Fueled persistence","Drained energy","Undetermined impact"],addr:["Narrowed focus","Restored momentum","Sharpened judgment","Steadied routine","Undetermined impact"]};
+/* Concept cards. Citations verified Dec 4 and Dec 7. */
+const PR={D:["Desirable difficulty","Conditions that make learning feel slower or harder in the moment, such as spacing practice out, varying it, or testing yourself, but that strengthen long-term retention and transfer.","Bjork, R. A. (1994). Memory and metamemory considerations in the training of human beings. In J. Metcalfe &amp; A. P. Shimamura (Eds.), <i>Metacognition: Knowing about knowing</i> (pp. 185–205). MIT Press."],
+ C:["Conceptual change","Restructuring an existing idea rather than adding to it. It tends to happen when the old idea stops explaining what the learner sees, and a new one is intelligible, plausible, and fruitful.","Posner, G. J., Strike, K. A., Hewson, P. W., &amp; Gertzog, W. A. (1982). Accommodation of a scientific conception: Toward a theory of conceptual change. <i>Science Education, 66</i>(2), 211–227. https://doi.org/10.1002/sce.3730660207"]};
+const PT={1:"C",2:"C",3:"DC",4:"C",5:"C",7:"D",9:"D",11:"DC"};
+const E1="Two concepts from the learning sciences underpin this map. Some struggle makes learning stick (desirable difficulty). Letting go of a belief starts with noticing it no longer works (conceptual change).";
+const BANDS=[["Oct 9–31",0,22,"--t1"],["Nov 1–15",23,37,"--t2"],["Nov 16–30",38,52,"--t3"],["Dec 1–4",53,56,"--t4"]];
+const css=v=>`var(${v})`,col=k=>css(K[k][1]);
+const grad=r=>r.k.length===1?col(r.k[0]):`conic-gradient(${r.k.map((k,i)=>`${col(k)} ${i*100/r.k.length}% ${(i+1)*100/r.k.length}%`).join(",")})`;
+const pie=(r,cx,cy,rad)=>{const n=r.k.length;if(n===1)return `<circle cx="${cx}" cy="${cy}" r="${rad}" fill="${col(r.k[0])}"/>`;
+ return r.k.map((k,i)=>{const a0=-Math.PI/2+i*2*Math.PI/n,a1=a0+2*Math.PI/n,p=a=>`${cx+rad*Math.cos(a)} ${cy+rad*Math.sin(a)}`;
+ return `<path d="M${cx} ${cy} L${p(a0)} A${rad} ${rad} 0 0 1 ${p(a1)}Z" fill="${col(k)}"/>`}).join("")};
+const ring=(st,cx,cy)=>{const base=`cx="${cx}" cy="${cy}" r="19" fill="none" stroke="currentColor" stroke-width="3"`;
+ if(st==="Revised")return `<circle ${base} stroke-dasharray="92 28"/><path d="M${cx+9} ${cy-20} l5 4 -6 3" fill="none" stroke="currentColor" stroke-width="2.5"/>`;
+ if(st==="Still open")return `<circle ${base} stroke-dasharray="2 5"/>`;
+ return `<circle ${base}/>`};
+const label=(n,cx,cy)=>`<text x="${cx}" y="${cy+5}" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" stroke="#3a2e25" stroke-width="3" paint-order="stroke">${n}</text>`;
+const X=d=>60+d*(880/56),LINE=200;
+
+let flt=null,sel=null,allOn=false;
+const lit=r=>{if(!flt)return true;if(flt.t==="c")return r.c===flt.v;const [,a,b]=BANDS[flt.v];return !((r.e??r.d)<a||r.d>b)};
+
+function drawMap(){
+ const rows={};let s=`<g color="var(--ink)">`;
+ s+=BANDS.map(([t,a,b,c],i)=>{const x0=X(a)-14,x1=X(b)+14,y=272,h=34;
+  return `<g class="band" data-p="${i}" tabindex="0" role="button" aria-pressed="false" aria-label="${t}: light what surfaced then"><path d="M${x0} ${y} H${x1} l14 ${h/2} -14 ${h/2} H${x0} l14 -${h/2}Z" fill="${css(c)}"/><text x="${(x0+x1)/2+7}" y="${y+22}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">${t}</text></g>`}).join("");
+ s+=`<path d="M${X(0)} ${LINE} H${X(56)+30}" stroke="var(--ink)" stroke-width="9" stroke-linecap="round" opacity=".85"/><path d="M${X(56)+28} ${LINE-12} l16 12 -16 12" fill="none" stroke="var(--ink)" stroke-width="4"/><text x="${X(56)+8}" y="${LINE+34}" font-size="12" fill="var(--soft)">now</text>`;
+ R.filter(r=>r.e!=null).forEach(r=>{let row=0;while((rows[row]||[]).some(([a,b])=>!(r.e<a||r.d>b)&&!(r.e===a||r.d===b)))row++;(rows[row]=rows[row]||[]).push([r.d,r.e]);
+  const y=LINE+22+row*18,m=(X(r.d)+X(r.e))/2,hw=Math.max((X(r.e)-X(r.d))/2-6,8),x0=m-hw,x1=m+hw;
+  s+=`<g class="rng" data-n="${r.n}"><path d="M${x0} ${y} H${x1}" stroke="${col(r.k[0])}" stroke-width="7" stroke-linecap="round" opacity=".7"/><text x="${(x0+x1)/2}" y="${y+4}" text-anchor="middle" font-size="11" font-weight="800" fill="var(--ink)" stroke="var(--card)" stroke-width="3" paint-order="stroke">${r.n}</text></g>`});
+ const cnt={},ix={};R.forEach(r=>cnt[r.d]=(cnt[r.d]||0)+1);
+ R.forEach(r=>{const i=ix[r.d]=(ix[r.d]??-1)+1,n=cnt[r.d],bx=X(r.d);
+  let cx=bx+(i-(n-1)/2)*50,cy=n===1?LINE-44:n===2?LINE-56:(i===1?LINE-88:LINE-50);
+  if(r.pos){cx=bx+r.pos[0];cy=LINE+r.pos[1]}
+  const ddx=cx-bx,ddy=cy-LINE,dl=Math.hypot(ddx,ddy),ux=ddx/dl,uy=ddy/dl;
+  s+=`<g class="stn" tabindex="0" role="button" aria-label="Station ${r.n}, ${C[r.c][0]}, ${r.st}" data-n="${r.n}"><path d="M${bx+ux*7} ${LINE+uy*7} L${cx-ux*19} ${cy-uy*19}" stroke="var(--ink)" stroke-width="2"/><circle cx="${bx}" cy="${LINE}" r="7" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/>
+  <circle class="halo" cx="${cx}" cy="${cy}" r="24" fill="transparent" stroke="none"/>
+  ${pie(r,cx,cy,15)}${ring(r.st,cx,cy)}${label(r.n,cx,cy)}</g>`});
+ return s+`</g>`;
+}
+const ringRows=`<li><svg width="30" height="30" viewBox="-15 -15 30 30"><circle r="11" fill="none" stroke="currentColor" stroke-width="3"/></svg>Corrected</li>
+<li><svg width="30" height="30" viewBox="-15 -15 30 30"><circle r="11" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="52 17"/><path d="M6 -12 l4 3 -5 2" fill="none" stroke="currentColor" stroke-width="2"/></svg>Revised</li>
+<li><svg width="30" height="30" viewBox="-15 -15 30 30"><circle r="11" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="2 4"/></svg>Still open</li>`;
+function keyHTML(){
+ const kinds=`<div><h3>Color: what brought it to my attention</h3><ul>${Object.keys(K).map(k=>`<li><span class="dot" style="background:${col(k)}"></span>${K[k][0]}</li>`).join("")}</ul></div>`;
+ const rings=`<div><h3>Ring: current status</h3><ul>${ringRows}</ul></div>`;
+ const bars=`<div><h3>Bars under the line</h3><ul>
+  <li><svg width="40" height="16" viewBox="0 0 40 16" style="flex:none"><path d="M5 8 H35" stroke="var(--soft)" stroke-width="7" stroke-linecap="round"/><text x="20" y="12" text-anchor="middle" font-size="11" font-weight="800" fill="var(--ink)" stroke="var(--card)" stroke-width="3" paint-order="stroke">3</text></svg>Aware over a range of days; the number is the station</li></ul></div>`;
+ const band=`<div><h3>Time band</h3><p class="kp">Click a period to light what surfaced then. A period clears a category, and a category clears a period.</p></div>`;
+ const imp=`<div class="imp"><h3>Impact chips</h3><div class="impcols"><div><p class="imph">While I believed it</p><ul>${LEG.hold.map(x=>`<li>${x}</li>`).join("")}</ul></div><div><p class="imph">Once I addressed it</p><ul>${LEG.addr.map(x=>`<li>${x}</li>`).join("")}</ul></div></div></div>`;
+ return kinds+rings+bars+band+imp;
+}
+const catsHTML=()=>Object.keys(C).map(c=>`<button class="cat" data-c="${c}" aria-pressed="false">${C[c][0]} (${R.filter(r=>r.c===c).length})</button>`).join("");
+const ORIG=k=>`<button class="reveal" aria-expanded="false" data-o="o-${k}">See the original</button><div class="orig" id="o-${k}" hidden><img src="orig/${k}.jpg" alt="The handwritten original" loading="lazy"></div>`;
+const plain=x=>x.replace(/<[^>]*>|"/g,"");
+const EV=([t,f,x,s])=>{
+ if(t==="h")return `<div class="ex wide"><p class="mine">${x}</p><p class="src">${s}</p>${ORIG(f)}</div>`;
+ if(t==="b")return `<p class="bridge wide">${x}</p>`;
+ if(t==="s")return `<figure class="wide shot"><figcaption>${x}</figcaption><a href="img/${f}"><img src="img/${f}" alt="${s}" loading="lazy"></a></figure>`;
+ return `<figure${t==="w"?' class="wide"':""}><a href="img/${f}"><img src="img/${f}" alt="${plain(x)}" loading="lazy"></a><figcaption>${x}${s||""}</figcaption></figure>`};
+const NEXT=r=>{const nx=R[R.indexOf(r)+1];return `<div class="next">${nx?`<span class="lbl">Next, in the order they surfaced:</span><button class="more" data-next="${nx.n}">Station ${nx.n}: ${nx.b} →</button>`:`<span class="lbl">That's all 11, in the order they surfaced.</span><button class="more" data-tocu="1">See My Understandings, As They Are Now ↓</button>`}</div>`};
+const chipLbl=a=>a.join(" · ");
+const eff=(h,[l,t],img)=>`<div class="sec eff"><h4>${h}</h4><p><b>${chipLbl(l)}:</b></p>${img?`<div class="effrow"><p>${t}</p><figure><a href="img/${img[0]}"><img src="img/${img[0]}" alt="${plain(img[1])}" loading="lazy"></a><figcaption>${img[1]}</figcaption></figure></div>`:`<p>${t}</p>`}</div>`;
+const glance=r=>`<div class="glance"><div class="meta">${r.k.map(k=>`<span class="chip" style="background:${col(k)}">Noticed through ${K[k][0]}</span>`).join("")}<span class="chip plain">While I believed it: ${chipLbl(r.hold[0])}</span><span class="chip plain">Once I addressed it: ${chipLbl(r.addr[0])}</span><span class="chip plain">${r.st}</span></div></div>`;
+function card(r){
+ const att=r.att.map(([k,ls,dt,fl])=>`<div class="lab"><p><b>${K[k][0]}:</b></p>${ls.map((x,i)=>`<p class="ln">${x}${i===ls.length-1?` (${dt})${fl||""}`:""}</p>`).join("")}</div>`).join("");
+ const bakes=(r.bakes||[]).map(([t,x])=>`<div class="bake"><b>Bake day reflection · ${t}</b><p>${x}</p></div>`).join("")+
+  (r.refl?`<div class="bake"><b>Reflection · ${r.refl[0]}</b><p>${r.refl[1]}</p></div>`:"");
+ return `<div class="dh"><span class="num" style="background:${grad(r)}">${r.n}</span><div>
+  <p class="belief mine">${r.b}</p>
+  <div class="meta"><button class="chip catchip" data-c="${r.c}" title="Light up ${C[r.c][0]}">${C[r.c][0]}</button><span class="chip plain">Aware: ${r.a}</span></div></div></div>
+  ${glance(r)}
+  <button class="reveal" aria-expanded="false" data-f="${r.n}">Read the full station</button>
+  <div class="full" hidden>
+  <div class="sec"><h4>What brought it to my attention</h4>${att}</div>
+  ${eff("Impact of holding the belief",r.hold)}
+  <div class="sec"><h4>How I responded</h4>${r.resp.map(x=>`<p class="ln">${x}</p>`).join("")}${bakes}</div>
+  ${eff("Impact of addressing the belief",r.addr,r.addrImg)}
+  <div class="foot"><button class="reveal" aria-expanded="false" data-r="${r.n}">Now I know</button>
+   <div class="nowbox" hidden><p class="now mine">${r.now}</p><p class="cunote">Opening this also adds the station's list line to My Understandings, As They Are Now.</p></div></div>
+  ${r.ev.length?`<h4 class="evh" style="margin-top:22px">Evidence, in order</h4><div class="ev">${r.ev.map(EV).join("")}</div>`:""}
+  </div>
+  ${NEXT(r)}`;
+}
+const map=document.getElementById("map"),key=document.getElementById("key"),det=document.getElementById("detail"),
+ cats=document.getElementById("cats"),stat=document.getElementById("status"),allB=document.getElementById("all");
+const wide=matchMedia("(min-width:1280px)"),calm=matchMedia("(prefers-reduced-motion:reduce)");
+const beh=()=>calm.matches?"auto":"smooth";
+const EMPTY=`<p class="empty">Pick a station to see what brought it to my attention, how I responded, and what it did to my progress.</p>`;
+
+function light(){
+ map.querySelectorAll(".stn").forEach(g=>{const r=byN[g.dataset.n];g.classList.toggle("dim",!lit(r)&&r.n!==sel);g.classList.toggle("on",r.n===sel)});
+ map.querySelectorAll(".rng").forEach(g=>{const r=byN[g.dataset.n];g.classList.toggle("dim",!lit(r)&&r.n!==sel)});
+ map.querySelectorAll(".band").forEach(g=>g.setAttribute("aria-pressed",!!flt&&flt.t==="p"&&flt.v===+g.dataset.p));
+ cats.querySelectorAll(".cat").forEach(b=>b.setAttribute("aria-pressed",!!flt&&flt.t==="c"&&flt.v===b.dataset.c));
+ det.querySelectorAll(".card").forEach(a=>{const r=byN[a.dataset.n];a.classList.toggle("dim",!lit(r)&&r.n!==sel);a.classList.toggle("on",r.n===sel)});
+}
+function setStatus(note){
+ stat.innerHTML=flt?`Lit: <b>${flt.t==="c"?C[flt.v][0]:BANDS[flt.v][0]}</b> · ${R.filter(lit).length} of 11<button class="clr">Clear</button>`:(note||"Showing all 11");
+}
+function renderDetail(){
+ if(allOn)det.innerHTML=`<h2>All 11, in map order</h2>`+R.map(r=>`<article class="card" id="c${r.n}" data-n="${r.n}">${card(r)}</article>`).join("");
+ else det.innerHTML=sel?card(byN[sel]):EMPTY;
+ light();
+}
+function setFilter(f){flt=flt&&f&&flt.t===f.t&&flt.v===f.v?null:f;light();setStatus("")}
+function open(n){const r=byN[n];if(!r)return;
+ let note="";if(flt&&!lit(r)){flt=null;note=`Cleared the light-up to show station ${n}`}
+ sel=r.n;
+ if(allOn){light();const el=document.getElementById("c"+n);if(el)el.scrollIntoView({block:"start",behavior:beh()})}
+ else{renderDetail();if(wide.matches)det.scrollTop=0;else det.scrollIntoView({block:"start",behavior:beh()})}
+ setStatus(note);
+}
+/* My Understandings, As They Are Now */
+let seen=new Set(),showAll=false;
+function renderCU(){const done=showAll||seen.size===11,$=id=>document.getElementById(id);
+ $("cucount").textContent=done?"All 11 uncovered":`${seen.size} of 11 uncovered`;$("cufill").style.width=(done?100:seen.size/11*100)+"%";$("showall").hidden=done;
+ $("ulist").innerHTML=R.map(r=>(done||seen.has(r.n))?`<li><span class="num" style="background:${grad(r)}">${r.n}</span><div class="txt"><p class="mine">${r.ut}</p></div>${done?`<span class="tags">${[...(PT[r.n]||"")].map(l=>`<span class="ptag" title="${PR[l][0]}">${l}</span>`).join("")}</span>`:""}</li>`:`<li class="lock"><span class="num">${r.n}</span><div class="txt"><div class="blank"><span class="line"></span>Not uncovered yet<button class="more" data-open="${r.n}">Open station ${r.n}</button></div></div></li>`).join("")+(done?`<li style="font-size:13px;color:var(--soft)">Letters mark which idea each understanding shows.</li>`:"");
+ $("prin").innerHTML=done?`<p class="intro">${E1}</p><div class="prin">${Object.keys(PR).map(l=>`<div class="pcard"><h3><span class="ptag">${l}</span>${PR[l][0]}</h3><p>${PR[l][1]}</p><p class="cite">${PR[l][2]}</p></div>`).join("")}</div>`:"";$("impl").hidden=!done;}
+
+map.innerHTML=drawMap();key.innerHTML=keyHTML();cats.innerHTML=catsHTML();renderDetail();setStatus("");renderCU();
+
+const bb=document.getElementById("briefBtn"),bm=document.getElementById("briefMore");
+bb.addEventListener("click",()=>{const o=bm.hidden;bm.hidden=!o;bb.setAttribute("aria-expanded",o);bb.textContent=o?"Show less":"Read the full brief"});
+cats.addEventListener("click",e=>{const b=e.target.closest(".cat");if(b)setFilter({t:"c",v:b.dataset.c})});
+stat.addEventListener("click",e=>{if(e.target.closest(".clr")){flt=null;light();setStatus("")}});
+det.addEventListener("click",e=>{const nb=e.target.closest("[data-next]");if(nb){open(+nb.dataset.next);return}
+ if(e.target.closest("[data-tocu]")){document.getElementById("cuh").scrollIntoView({block:"start",behavior:beh()});return}
+ const b=e.target.closest(".catchip");if(b){setFilter({t:"c",v:b.dataset.c});return}
+ const v=e.target.closest(".reveal");if(!v)return;
+ let box,on,off;
+ if(v.dataset.o){box=document.getElementById(v.dataset.o);on="Hide the original";off="See the original"}
+ else if(v.dataset.f){box=v.nextElementSibling;on="Show less";off="Read the full station"}
+ else{box=v.parentElement.querySelector(".nowbox");on="Hide";off="Now I know"}
+ if(!box)return;const o=box.hidden;box.hidden=!o;v.setAttribute("aria-expanded",o);v.textContent=o?on:off;
+ if(v.dataset.r&&o){seen.add(+v.dataset.r);renderCU()}});
+document.querySelector(".cu").addEventListener("click",e=>{if(e.target.closest("#showall")){showAll=true;renderCU();return}
+ const o=e.target.closest("[data-open]");if(o){document.querySelector(".stage").scrollIntoView({block:"start",behavior:beh()});open(+o.dataset.open)}});
+allB.addEventListener("click",()=>{allOn=!allOn;allB.setAttribute("aria-pressed",allOn);allB.textContent=allOn?"Back to one":"Open all 11";
+ renderDetail();det.scrollTop=0;if(sel&&allOn){const el=document.getElementById("c"+sel);if(el)el.scrollIntoView({block:"start"})}
+ if(!wide.matches)det.scrollIntoView({block:"start",behavior:beh()})});
+map.addEventListener("click",e=>{const b=e.target.closest(".band");if(b){setFilter({t:"p",v:+b.dataset.p});return}
+ const g=e.target.closest(".stn");if(g)open(g.dataset.n)});
+map.addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;const b=e.target.closest(".band"),g=e.target.closest(".stn");
+ if(b){e.preventDefault();setFilter({t:"p",v:+b.dataset.p})}else if(g){e.preventDefault();open(g.dataset.n)}});
+}
+</script>
+</body>
+</html>
